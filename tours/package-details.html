@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trip itinerary | Dream City Global Tourism</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="css/tour.css">
+    <link rel="icon" href="../assets/images/brand/dcgt-logo.png">
+</head>
+<body>
+
+<header class="top"><div class="bar">
+  <a class="brand" href="../index.html"><img src="../assets/images/brand/dcgt-logo.png" alt="" width="50" height="42"><span><b>Dream City</b><small>Global Tourism</small></span></a>
+  <input type="checkbox" id="nt" aria-label="Navigation menu" aria-controls="main-nav"><label for="nt" class="burger" aria-label="Menu"><i></i></label>
+  <nav id="main-nav">
+    <a href="../index.html#services">Services</a><a href="../index.html#about">About</a><a href="tours.html" aria-current="page">Tours</a><a href="../blog/blog.html">Blog</a><a href="../contact/contact.html">Contact</a>
+    <a class="btn gold" href="../enquiry/enquiry.html">Enquire</a>
+  </nav>
+</div></header>
+<main id="trip">
+  <section class="vista">
+    <img id="cover" alt="">
+    <div class="wrap mast">
+      <a class="return" href="tours.html"><i data-icon="left"></i> All tours</a>
+      <div class="mast-bottom">
+        <div>
+          <div class="region"><span id="place"></span><span id="length"></span></div>
+          <h1 id="title"></h1>
+          <div id="route"></div>
+        </div>
+        <button id="photos"><i data-icon="camera"></i><span></span></button>
+      </div>
+    </div>
+  </section>
+  <div class="wrap trip-layout">
+    <div class="agenda">
+      <nav id="versions" aria-label="Itinerary options"></nav>
+      <div class="sections">
+        <button data-panel="schedule" aria-pressed="true"><i data-icon="route"></i>Itinerary</button>
+        <button data-panel="hotels" id="hotelTab"><i data-icon="bed"></i>Stays</button>
+        <button data-panel="info"><i data-icon="list"></i>Trip details</button>
+      </div>
+      <section id="schedule">
+        <div class="spread"><h2>Day by day</h2><button id="expand">Expand all</button></div>
+        <div id="days"></div>
+      </section>
+      <section hidden id="hotels">
+        <h2>Where you could stay</h2>
+        <p>Choose your preferred properties for the quote. DCGT will confirm availability or suggest a similar stay.</p>
+        <div id="choices"></div>
+      </section>
+      <section hidden id="info"><h2></h2><ul></ul><p id="notes"></p>
+        <h3>Before you book</h3>
+        <p>Ask us to confirm the final price, meal plan, transport, entrance fees and cancellation terms in writing before payment.</p>
+      </section>
+    </div>
+    <aside id="planner">
+      <div class="ticket-head">
+        <div><small id="rateLabel"></small><h2 id="rate"></h2></div>
+        <svg viewBox="0 0 115 75" aria-hidden="true"><path d="M0 60 Q95 62 58 32 C25 8 21 70 89 17" fill="none" stroke="#fff" stroke-width="1.8" stroke-dasharray="4 5"/><path fill="#FFC107" d="M110 2q5 -1 1 6l-10 9 2 18-4 3-6-15-9 6-1 6-3 1-2-8-7-4 2-3 6 1 8-7-14-9 4-2 18 5Z"/></svg>
+      </div>
+      <form id="booking">
+        <label for="departure">Preferred departure</label>
+        <input type="date" id="departure" required>
+        <p id="dates" aria-live="polite"></p>
+        <div id="guests"></div>
+        <label for="room">Room preference</label>
+        <select id="room"><option>Recommend a room</option><option>Single room</option><option>Double bed</option><option>Twin beds</option><option>Triple sharing</option></select>
+        <div class="perforation"></div>
+        <p id="condition"></p>
+        <button class="btn gold action" type="submit">Request booking <i data-icon="right"></i></button>
+        <small class="reassure">Review first · No payment now</small>
+      </form>
+      <a class="phone" href="tel:+919823385848"><i data-icon="phone"></i> +91 98233 85848</a>
+    </aside>
+  </div>
+  <section class="related"><div class="wrap"><h2>Explore more tours</h2><div id="suggestions"></div></div></section>
+  <div class="mobile-book"><strong id="mobilePrice"></strong><a class="btn gold" href="#planner">Plan my trip</a></div>
+</main>
+<dialog id="gallery" aria-label="Tour photos">
+  <button class="dismiss" aria-label="Close photos">×</button><img id="large" alt="">
+  <div class="spread"><button id="prev" aria-label="Previous photo"><i data-icon="left"></i></button><span id="photoNumber" aria-live="polite"></span><button id="next" aria-label="Next photo"><i data-icon="right"></i></button></div>
+</dialog>
+<dialog id="review" aria-labelledby="reviewTitle">
+  <button class="dismiss" aria-label="Close request">×</button>
+  <h2 id="reviewTitle">Review your request</h2>
+  <div id="summary"></div>
+  <button id="adjust">Edit trip details</button>
+  <form id="contact">
+    <label for="guest">Full name</label><input required id="guest" autocomplete="name" maxlength="70" pattern=".*\S.*">
+    <label for="number">Phone number</label><input required id="number" type="tel" autocomplete="tel" maxlength="22">
+    <label for="message">Special requests (optional)</label><textarea id="message" rows="2" maxlength="400" placeholder="Pickup, dietary needs or changes"></textarea>
+    <p>Send your request in WhatsApp or your email app. Your trip is booked only when Dream City confirms it.</p>
+    <button class="btn gold action" value="whatsapp">Continue to WhatsApp <i data-icon="right"></i></button>
+    <button class="byEmail" value="email">Send by email instead</button>
+  </form>
+</dialog>
+<footer class="foot"><div class="wrap foot-in"><span>&copy; 2026 Dream City Global Tourism</span><span>We plan<i>|</i>You experience<i>|</i>We care</span></div></footer>
+<script src="data/tour-data.js"></script>
+<script src="js/tour.js"></script>
+<script src="../assets/js/site.js"></script>
+</body></html>
